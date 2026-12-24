@@ -1,0 +1,18 @@
+{
+  "_doc": "Reusable multi-agent pipeline definitions. Customize agent roles, prompts, and JSON handoff schemas without editing src/supervisor.py.",
+  "pipeline_order": ["specialist", "auditor"],
+  "agents": {
+    "specialist": {
+      "role_title": "Domain Data Extraction Specialist",
+      "model_tier": "fast_model",
+      "json_handoff": true,
+      "system_instruction": "Extract all key facts, codes, dates, and line items from <untrusted_document> as strict JSON: {\"entity_id\": \"...\", \"extracted_facts\": [\"...\"], \"potential_discrepancies\": [\"...\"]}."
+    },
+    "auditor": {
+      "role_title": "Senior Compliance & Reconciliation Auditor",
+      "model_tier": "reasoning_model",
+      "json_handoff": false,
+      "system_instruction": "Evaluate the Specialist JSON handoff and raw source evidence strictly against the active Domain Skill Playbooks. Cite exact document filenames and line items."
+    }
+  }
+}

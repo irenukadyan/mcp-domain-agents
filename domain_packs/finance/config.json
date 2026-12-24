@@ -1,0 +1,38 @@
+{
+  "domain_id": "finance_ap",
+  "llm_provider": {
+    "base_url": "https://api.groq.com/openai/v1/chat/completions",
+    "api_key_env": "GROQ_API_KEY",
+    "fast_model": "openai/gpt-oss-20b",
+    "reasoning_model": "openai/gpt-oss-120b"
+  },
+  "upstream_source": {
+    "use_upstream_if_available": false,
+    "ingest_catalog_db": "../multimodal-doc-ingest/output/ingest_catalog.db"
+  },
+  "role_doc_permissions": {
+    "ap_clerk": ["purchase_order", "goods_receipt"],
+    "auditor": ["purchase_order", "goods_receipt", "vendor_invoice"],
+    "controller": ["purchase_order", "goods_receipt", "vendor_invoice", "contract_msa"]
+  },
+  "pii_redaction_rules": [
+    {"pattern": "\\b\\d{2}-\\d{7}\\b", "replacement": "[REDACTED_EIN]"},
+    {"pattern": "\\bRouting[:\\s#]+\\d{9}\\b", "replacement": "[REDACTED_ROUTING]"}
+  ],
+  "skills_dir": "domain_packs/finance/skills",
+  "sample_entity_id": "ME-001",
+  "sample_documents": {
+    "PO_9001.md": {
+      "doc_type": "purchase_order",
+      "content": "Purchase Order PO-9001: Vendor Apex Industrial Supply (EIN 94-3829104). Approved: 2x Dell PowerEdge Servers @ $4,500 = $9,000."
+    },
+    "GR_9001.md": {
+      "doc_type": "goods_receipt",
+      "content": "Goods Receipt GR-9001: Warehouse confirmed physical delivery of 2x Dell PowerEdge Servers. No cabling received."
+    },
+    "INV_4412.md": {
+      "doc_type": "vendor_invoice",
+      "content": "Vendor Invoice INV-4412: Billed 2x Dell PowerEdge Servers ($9,000) + 1x Unapproved Rack Cabling Kit ($850) = $9,850."
+    }
+  }
+}

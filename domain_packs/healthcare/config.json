@@ -1,0 +1,38 @@
+{
+  "domain_id": "healthcare",
+  "llm_provider": {
+    "base_url": "https://api.groq.com/openai/v1/chat/completions",
+    "api_key_env": "GROQ_API_KEY",
+    "fast_model": "openai/gpt-oss-20b",
+    "reasoning_model": "openai/gpt-oss-120b"
+  },
+  "upstream_source": {
+    "use_upstream_if_available": false,
+    "ingest_catalog_db": "../multimodal-doc-ingest/output/ingest_catalog.db"
+  },
+  "role_doc_permissions": {
+    "receptionist": ["demographic_summary"],
+    "auditor": ["lab_report", "itemized_bill", "cms1500_claim"],
+    "physician": ["lab_report", "clinical_note", "discharge_summary", "radiology_report", "itemized_bill", "cms1500_claim"]
+  },
+  "pii_redaction_rules": [
+    {"pattern": "\\b\\d{3}-\\d{2}-\\d{4}\\b", "replacement": "[REDACTED_SSN]"},
+    {"pattern": "\\bMRN[-:\\s]?\\d{5,10}\\b", "replacement": "[REDACTED_MRN]"}
+  ],
+  "skills_dir": "domain_packs/healthcare/skills",
+  "sample_entity_id": "ME-001",
+  "sample_documents": {
+    "P001_LAB.md": {
+      "doc_type": "lab_report",
+      "content": "Lab Report: Patient Madeline Miranda (ME-001 | MRN-841277). HbA1c = 8.3% (High). Collected 08/02/2026."
+    },
+    "P001_NOTE.md": {
+      "doc_type": "clinical_note",
+      "content": "Clinical Note: Patient admitted directly to Outpatient Observation status on 08/02/2026 (Did NOT visit Emergency Dept)."
+    },
+    "P001_BILL.md": {
+      "doc_type": "itemized_bill",
+      "content": "Itemized Bill: CPT 83036 Hemoglobin A1c ($76.00), CPT 99284 Emergency Dept Visit Level 4 ($1,940.00), G0378 Observation ($1,152.00)."
+    }
+  }
+}
