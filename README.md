@@ -47,3 +47,7 @@ python -m tests.test_agents
 # 3. Run multi-industry agent demo
 python quickstart.py
 ```
+## 5. Enterprise Production Hardening Checklist
+* **Remote MCP Transport (SSE / Streamable HTTP):** Upgrade the in-process `DomainMCPServer` to run over **MCP Streamable HTTP / SSE** with per-tool OAuth scopes when connecting external enterprise ERP/EHR servers.
+* **Human-in-the-Loop (HITL) Approval Gates:** Add a pause-and-resume approval hook in `src/supervisor.py` before high-impact financial payouts (`> $10,000`) or clinical claim submissions execute.
+* **Agent Observability:** Export per-agent latency, token spend, and JSON handoff validation metrics to **OpenTelemetry / Langfuse**.
